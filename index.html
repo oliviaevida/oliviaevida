@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olivia e Vida</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F7F7F5;
+    color: #1C1C1A;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 2rem 0 1.5rem;
+  }
+
+  .avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #1A5F5A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 28px;
+    letter-spacing: -2px;
+    color: #E1F5EE;
+    font-weight: 300;
+    overflow: hidden;
+  }
+
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .profile-name {
+    font-size: 20px;
+    font-weight: 500;
+    color: #1C1C1A;
+    letter-spacing: -0.3px;
+  }
+
+  .profile-handle {
+    font-size: 13px;
+    color: #888780;
+    margin-top: 2px;
+    font-weight: 400;
+  }
+
+  .profile-bio {
+    font-size: 13px;
+    color: #5F5E5A;
+    margin-top: 10px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: #B4B2A9;
+    text-transform: uppercase;
+    margin: 2rem 0 0.75rem;
+  }
+
+  .link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 18px;
+    background: #fff;
+    border: 0.5px solid #D3D1C7;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #1C1C1A;
+    font-size: 14px;
+    font-weight: 400;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .link-btn:hover {
+    background: #F1EFE8;
+    border-color: #B4B2A9;
+  }
+
+  .link-btn .link-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .link-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #E1F5EE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .link-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .coupon-badge {
+    font-size: 11px;
+    font-weight: 500;
+    color: #0F6E56;
+    background: #E1F5EE;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .link-sub {
+    font-size: 11px;
+    color: #888780;
+    margin-top: 1px;
+  }
+
+  .link-text-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .shopee-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .shopee-card {
+    background: #fff;
+    border: 0.5px solid #D3D1C7;
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #1C1C1A;
+    transition: border-color 0.15s;
+  }
+
+  .shopee-card:hover {
+    border-color: #1A5F5A;
+  }
+
+  .shopee-img {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #F1EFE8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    overflow: hidden;
+  }
+
+  .shopee-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .shopee-info {
+    padding: 10px 12px 12px;
+  }
+
+  .shopee-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: #1C1C1A;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  .shopee-btn {
+    display: block;
+    width: 100%;
+    padding: 7px 0;
+    background: #1A5F5A;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    text-align: center;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .divider {
+    height: 0.5px;
+    background: #D3D1C7;
+    margin: 2rem 0 0;
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 12px;
+    color: #B4B2A9;
+    font-weight: 300;
+  }
+
+  .footer span {
+    color: #1A5F5A;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <!-- Para usar foto: substitua o emoji pela tag abaixo -->
+    <!-- <img src="sua-foto.jpg" alt="Olivia e Vida"> -->
+    <div class="avatar">🐾</div>
+    <div class="profile-name">Olivia e Vida</div>
+    <div class="profile-handle">@oliviaevida</div>
+    <div class="profile-bio">Chihuahuas de pelo longo · adestramento · cuidados com a raça<br>Pelo e estrutura do jeito que o padrão manda.</div>
+  </div>
+
+  <div class="section-label">Parceiros</div>
+
+  <!-- Substitua os href="#" pelos links reais de afiliado -->
+  <a href="#" class="link-btn">
+    <div class="link-left">
+      <div class="link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
+      </div>
+      <div class="link-text-wrap">
+        <span>Âme Acessórios Pet</span>
+        <span class="link-sub">Coleiras e acessórios</span>
+      </div>
+    </div>
+    <span class="coupon-badge">OLIVIAEVIDA</span>
+  </a>
+
+  <a href="#" class="link-btn">
+    <div class="link-left">
+      <div class="link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <div class="link-text-wrap">
+        <span>The Pet Box Store</span>
+        <span class="link-sub">Enriquecimento e petiscos</span>
+      </div>
+    </div>
+    <span class="coupon-badge">OLIVIAEVIDA</span>
+  </a>
+
+  <a href="#" class="link-btn">
+    <div class="link-left">
+      <div class="link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </div>
+      <div class="link-text-wrap">
+        <span>Biobone Brazil</span>
+        <span class="link-sub">Petiscos naturais</span>
+      </div>
+    </div>
+    <span class="coupon-badge">OLIVIAEVIDA</span>
+  </a>
+
+  <a href="#" class="link-btn">
+    <div class="link-left">
+      <div class="link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      </div>
+      <div class="link-text-wrap">
+        <span>Pet Marché</span>
+        <span class="link-sub">Produtos premium</span>
+      </div>
+    </div>
+    <span class="coupon-badge">OLIVIAEVIDA</span>
+  </a>
+
+  <div class="section-label">Favoritos na Shopee</div>
+
+  <div class="shopee-grid">
+    <!-- Card 1 — substitua href, emoji/img e nome do produto -->
+    <a href="#" class="shopee-card">
+      <div class="shopee-img">🪮</div>
+      <div class="shopee-info">
+        <div class="shopee-name">Escova de pinos para pelo longo</div>
+        <span class="shopee-btn">Ver na Shopee</span>
+      </div>
+    </a>
+    <!-- Card 2 -->
+    <a href="#" class="shopee-card">
+      <div class="shopee-img">🦷</div>
+      <div class="shopee-info">
+        <div class="shopee-name">Kit escovação dental canina</div>
+        <span class="shopee-btn">Ver na Shopee</span>
+      </div>
+    </a>
+    <!-- Card 3 -->
+    <a href="#" class="shopee-card">
+      <div class="shopee-img">🐾</div>
+      <div class="shopee-info">
+        <div class="shopee-name">Coleira de segurança ajustável</div>
+        <span class="shopee-btn">Ver na Shopee</span>
+      </div>
+    </a>
+    <!-- Card 4 -->
+    <a href="#" class="shopee-card">
+      <div class="shopee-img">🧸</div>
+      <div class="shopee-info">
+        <div class="shopee-name">Brinquedo de enriquecimento snuffle</div>
+        <span class="shopee-btn">Ver na Shopee</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="divider"></div>
+  <div class="footer">feito com amor para <span>@oliviaevida</span></div>
+
+</div>
+</body>
+</html>
